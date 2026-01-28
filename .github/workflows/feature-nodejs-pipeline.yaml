@@ -20,6 +20,22 @@ jobs:
 
   - name: list files
     run: ls -l
+  
+  - name: get the version
+    run: |
+        # if you store it in GITHUB_ENV, you can use in other steps in the same job (globally)
+        echo "APP_VERSION=${GITHUB_SHA::9}" >> "$GITHUB_ENV"
 
   - name: Print the inputs
-    run: echo ${{ inputs.project }}
+    run: |
+     echo ${{ inputs.project }}
+     echo "version: ${APP_VERSION}"
+
+  - name: Install Dependencies
+    run: npm install
+
+  - name: Run Unit Test cases
+    run: echo "run unit tests"
+
+  - name: Docker Build
+    run: docker build -t 996058207546.dkr.ecr.us-east-1.amazonaws.com/safety/catalogue:latest

@@ -16,7 +16,7 @@ env:
   ACC_ID: 996058207546
 jobs:
  feature-nodejs-pipeline:
-  runs-on: [self-hosted, Linux, X64]
+  runs-on: self-hosted
   steps:
   - name: Checkout the Code
     uses: actions/checkout@v6

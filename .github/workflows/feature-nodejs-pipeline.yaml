@@ -11,6 +11,9 @@ on:
       environment:
         required: true
         type: string
+
+env:
+  ACC_ID: 996058207546
 jobs:
  feature-nodejs-pipeline:
   runs-on: [self-hosted, Linux, X64]
@@ -38,4 +41,6 @@ jobs:
     run: echo "run unit tests"
 
   - name: Docker Build
-    run: docker build -t 996058207546.dkr.ecr.us-east-1.amazonaws.com/safety/catalogue:latest
+    run: |
+     docker build -t ${ACC_ID}.dkr.ecr.us-east-1.amazonaws.com/${{ inputs.project }}/${{ inputs.component }}:${APP_VERSION} .
+     docker images
